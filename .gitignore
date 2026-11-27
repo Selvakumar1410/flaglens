@@ -1,0 +1,23 @@
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build Outputs
+dist/
+build/
+out/
+.next/
+*.vsix
+*.tsbuildinfo
+
+# Logs & OS Files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+

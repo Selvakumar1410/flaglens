@@ -1,0 +1,23 @@
+{
+  "name": "flaglens-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlagLens: IDE Lens, Type-Safe Codegen, and Automated AST Flag Reaper for Open-Source Flagsmith",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@flaglens/core && npm run build --workspace=@flaglens/cli && npm run build --workspace=flaglens-vscode && npm run build --workspace=flaglens-dashboard",
+    "test": "npm test --workspace=@flaglens/core && npm test --workspace=@flaglens/cli",
+    "status": "node packages/cli/dist/index.js status",
+    "generate": "node packages/cli/dist/index.js generate --out examples/demo-app/src/flaglens.generated.ts",
+    "reap:dry": "node packages/cli/dist/index.js reap --dry-run",
+    "ui": "node packages/cli/dist/index.js ui",
+    "demo": "npm run dev --workspace=flaglens-demo-app"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
+

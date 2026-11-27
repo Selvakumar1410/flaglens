@@ -1,0 +1,47 @@
+# Self-Hosted Open-Source Flagsmith Stack for FlagLens (Track 3)
+# Run: docker compose up -d
+# Then set FLAGSMITH_BASE_URL=http://localhost:8000/api/v1 in .env
+
+services:
+  postgres:
+    image: postgres:15.5-alpine
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d flagsmith -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  flagsmith:
+    image: flagsmith/flagsmith:latest
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+      ALLOW_REGISTRATION_WITHOUT_INVITE: "true"
+      ENABLE_ADMIN_ACCESS_USER_PASS: "true"
+      TASK_RUN_METHOD: TASK_PROCESSOR
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  task-processor:
+    image: flagsmith/flagsmith:latest
+    command: run-task-processor
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      flagsmith:
+        condition: service_started
+
+volumes:
+  pgdata:
+

@@ -1,0 +1,9 @@
+{
+  "baseUrl": "https://api.flagsmith.com/api/v1",
+  "projectId": 56239,
+  "staleAfterDays": 14,
+  "include": [
+    "examples/**/*.{ts,tsx,js,jsx}"
+  ]
+}
+

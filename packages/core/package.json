@@ -1,0 +1,23 @@
+{
+  "name": "@flaglens/core",
+  "version": "1.0.0",
+  "description": "Core Flagsmith API client, AST scanner, and flag health analyzer for FlagLens",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/core.test.js"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.25.9",
+    "@babel/parser": "^7.26.2",
+    "@babel/traverse": "^7.25.9",
+    "@babel/types": "^7.26.0"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.6.8",
+    "@types/babel__traverse": "^7.20.6",
+    "@types/node": "^20.17.6"
+  }
+}
+

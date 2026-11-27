@@ -1,0 +1,36 @@
+name: FlagLens Flag Health & Reaper CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  flaglens-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies & build FlagLens
+        run: |
+          npm ci
+          npm run build
+          npm test
+
+      - name: Run FlagLens Health Audit & Dry-Run Reaper
+        if: ${{ secrets.FLAGSMITH_API_KEY != '' }}
+        env:
+          FLAGSMITH_BASE_URL: ${{ vars.FLAGSMITH_BASE_URL || 'https://api.flagsmith.com/api/v1' }}
+          FLAGSMITH_API_KEY: ${{ secrets.FLAGSMITH_API_KEY }}
+          FLAGSMITH_PROJECT_ID: ${{ vars.FLAGSMITH_PROJECT_ID || '56239' }}
+        run: |
+          npm run status
+          npm run reap:dry
+

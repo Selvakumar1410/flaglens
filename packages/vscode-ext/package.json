@@ -1,0 +1,125 @@
+{
+  "name": "flaglens-vscode",
+  "displayName": "FlagLens for Flagsmith",
+  "description": "Inline Flagsmith status badges, hover remote-config previews, typo diagnostics, in-editor toggling, and AST dead-flag reaping",
+  "version": "1.0.0",
+  "publisher": "flaglens",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onView:flaglensExplorer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "FlagLens",
+      "properties": {
+        "flaglens.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Flagsmith API base URL (supports self-hosted e.g. http://localhost:8000/api/v1). Falls back to .env / flaglens.config.json."
+        },
+        "flaglens.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Flagsmith Organisation API Key. Falls back to FLAGSMITH_API_KEY in .env."
+        },
+        "flaglens.projectId": {
+          "type": "number",
+          "default": 0,
+          "description": "Optional Flagsmith Project ID. Falls back to FLAGSMITH_PROJECT_ID / flaglens.config.json."
+        },
+        "flaglens.defaultEnvironment": {
+          "type": "string",
+          "default": "Development",
+          "description": "Default Flagsmith environment used for one-click CodeLens toggles."
+        },
+        "flaglens.staleAfterDays": {
+          "type": "number",
+          "default": 14,
+          "description": "Days after which uniformly enabled/disabled flags trigger stale diagnostics."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flaglens",
+          "title": "FlagLens",
+          "icon": "media/flaglens-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "flaglens": [
+        {
+          "id": "flaglensExplorer",
+          "name": "Flagsmith Flags"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flaglens.refresh",
+        "title": "FlagLens: Refresh Flags",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "flaglens.toggleFlag",
+        "title": "FlagLens: Toggle Flag",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "flaglens.generateTypes",
+        "title": "FlagLens: Generate Type-Safe SDK",
+        "icon": "$(code)"
+      },
+      {
+        "command": "flaglens.reapFlag",
+        "title": "FlagLens: Prune Dead Flag Branch"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "flaglens.refresh",
+          "when": "view == flaglensExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.generateTypes",
+          "when": "view == flaglensExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flaglens.toggleFlag",
+          "when": "view == flaglensExplorer && viewItem == flagEnv",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap"
+  },
+  "dependencies": {
+    "@flaglens/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0"
+  }
+}
+

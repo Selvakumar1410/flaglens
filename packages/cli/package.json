@@ -1,0 +1,21 @@
+{
+  "name": "@flaglens/cli",
+  "version": "1.0.0",
+  "description": "FlagLens CLI: Type-safe codegen, health reporting, and automated AST dead-flag reaper for Flagsmith",
+  "bin": {
+    "flaglens": "./dist/index.js"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/cli.test.js"
+  },
+  "dependencies": {
+    "@flaglens/core": "*",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6"
+  }
+}
+

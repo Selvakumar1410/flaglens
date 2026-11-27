@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run FlagLens VS Code Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/vscode-ext",
+        "${workspaceFolder}",
+        "${workspaceFolder}/examples/demo-app/src/App.tsx"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/packages/vscode-ext/dist/**/*.js"
+      ],
+      "preLaunchTask": "build-ext"
+    }
+  ]
+}
+
